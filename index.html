@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Genre Mixer: game design practice</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='18' y='8' width='64' height='84' rx='10' fill='%23F6F1E7' stroke='%231E4535' stroke-width='6'/><text x='50' y='64' font-size='40' text-anchor='middle' fill='%23A8321C' font-family='sans-serif' font-weight='bold'>G</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <div>
+        <h1>Genre Mixer</h1>
+        <p class="sub">Draw a hand. Build a game from it.</p>
+      </div>
+      <button class="ghost small" id="helpBtn" aria-expanded="false" aria-controls="help">Shortcuts</button>
+    </header>
+
+    <section class="help" id="help" hidden>
+      <dl>
+        <div><dt><kbd>Space</kbd></dt><dd>Deal a new hand</dd></div>
+        <div><dt><kbd>1</kbd>–<kbd>9</kbd></dt><dd>Lock or unlock that card</dd></div>
+        <div><dt><kbd>Shift</kbd> + <kbd>1</kbd>–<kbd>9</kbd></dt><dd>Redraw that card</dd></div>
+        <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Previous or next hand</dd></div>
+        <div><dt><kbd>S</kbd></dt><dd>Save the pitch</dd></div>
+        <div><dt><kbd>Esc</kbd></dt><dd>Leave a text field or stop editing</dd></div>
+        <div><dt>Click card</dt><dd>Redraw it</dd></div>
+        <div><dt>Right-click or long-press card</dt><dd>Lock it</dd></div>
+      </dl>
+    </section>
+
+    <div class="layout">
+      <section class="table" aria-label="Your hand">
+        <div class="history">
+          <button class="icon-btn" id="prevBtn" aria-label="Previous hand" title="Previous hand (←)">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <span id="historyLabel" class="history-label">Hand 1 of 1</span>
+          <button class="icon-btn" id="nextBtn" aria-label="Next hand" title="Next hand (→)">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+
+        <div class="hand" id="hand" aria-live="polite"></div>
+
+        <div class="deal-row">
+          <button class="deal" id="dealBtn">Deal again <kbd>Space</kbd></button>
+        </div>
+
+        <div class="tray">
+          <div class="tray-label">Cards in the deck</div>
+          <div class="tray-row">
+            <div class="segmented" role="group" aria-label="Number of genres" id="genreCount"></div>
+            <div class="flags" id="flags"></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="pitch" aria-labelledby="pitchHeading">
+        <div class="pitch-head">
+          <h2 id="pitchHeading">Pitch it</h2>
+          <span class="draft-state" id="draftState">Draft saved</span>
+        </div>
+        <div class="editing-banner" id="linkedBanner" hidden>
+          This hand is in your deck. Changes save to it automatically.
+        </div>
+        <div class="chips" id="pitchChips"></div>
+        <label class="field">Title
+          <input id="title" type="text" maxlength="120" placeholder="Working title" autocomplete="off">
+        </label>
+        <label class="field">
+          <span class="field-row">Notes <button type="button" class="link-btn" id="templateBtn">Add pitch template</button></span>
+          <textarea id="notes" rows="9" placeholder="Core loop, player fantasy, how the genres fit together..."></textarea>
+        </label>
+        <button class="primary" id="saveBtn">Save to my deck <kbd>S</kbd></button>
+        <div class="pitch-tools">
+          <button class="ghost-dark" id="shareBtn">Copy share link</button>
+          <button class="ghost-dark" id="mdBtn">Copy Markdown</button>
+        </div>
+      </aside>
+    </div>
+
+    <section class="saved-section" aria-labelledby="savedHeading">
+      <div class="saved-head">
+        <h2 id="savedHeading">Saved hands <span id="savedCount"></span></h2>
+        <div class="saved-tools">
+          <button class="ghost small" id="exportBtn">Export</button>
+          <label class="ghost small button-label">Import<input id="importFile" type="file" accept="application/json" hidden></label>
+        </div>
+      </div>
+      <div class="filters">
+        <input id="search" type="search" placeholder="Search titles, notes, cards" aria-label="Search saved hands">
+        <div class="segmented" role="group" aria-label="Filter by status" id="statusFilter"></div>
+        <label class="sort">Sort
+          <select id="sort">
+            <option value="new">Newest</option>
+            <option value="rating">Rating</option>
+            <option value="title">Title</option>
+          </select>
+        </label>
+      </div>
+      <ul class="saved" id="savedList"></ul>
+    </section>
+
+    <details class="pools-section">
+      <summary>Edit the deck</summary>
+      <p class="muted">Built-in cards come from Steam tags and design prompts. Add your own, one per line.</p>
+      <div class="pools" id="pools"></div>
+    </details>
+
+    <footer>Your data stays in this browser. Use Export to keep a backup.</footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
