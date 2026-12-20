@@ -25,7 +25,14 @@
   const ICONS = {
     lock: '<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
     unlock: '<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>',
-    star: '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>'
+    star: '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>',
+    // One icon per card category, so card types are easy to tell apart.
+    genre: '<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="4"/><path d="M7 10.5v4M5 12.5h4M15.5 11.5h.01M18 13.5h.01"/></svg>',
+    theme: '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20l6-10 4 6 3-4 5 8z"/><circle cx="17" cy="6" r="2"/></svg>',
+    twist: '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>',
+    emotion: '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg>',
+    mechanic: '<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M4.9 4.9L7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>',
+    art: '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A5.6 5.6 0 0 0 22 9.8C22 5.5 17.5 2 12 2z"/><path d="M7.5 11.5h.01M10.5 7.5h.01M15.5 7.5h.01"/></svg>'
   };
 
   // ---------- helpers ----------
@@ -260,7 +267,7 @@
     flags.replaceChildren();
     for (const key of FLAG_KEYS) {
       const on = settings.flags[key];
-      const b = el("button", { className: `flag cat-${key}`, textContent: `${on ? "✓" : "+"} ${label(key)}` });
+      const b = el("button", { className: `flag cat-${key}` }, [icon(key), `${on ? "✓" : "+"} ${label(key)}`]);
       b.setAttribute("aria-pressed", String(on));
       b.addEventListener("click", () => {
         settings.flags[key] = !on;
@@ -293,9 +300,11 @@
       card.style.setProperty("--lift", i % 4 === 1 || i % 4 === 2 ? "-10px" : "0px");
       card.style.setProperty("--delay", `${ui.dealtAll ? i * 60 : 0}ms`);
 
+      const longestWord = Math.max(...s.value.split(/\s+/).map((w) => w.length));
+      const size = longestWord > 12 ? " xlong" : longestWord > 9 || s.value.length > 14 ? " long" : "";
       const face = el("button", { className: "card-face" }, [
-        el("span", { className: "cat", textContent: label(s.cat) }),
-        el("span", { className: `word${s.value.length > 14 ? " long" : ""}`, textContent: s.value }),
+        el("span", { className: "cat" }, [icon(s.cat), label(s.cat)]),
+        el("span", { className: `word${size}`, textContent: s.value }),
         el("span", { className: "hint", textContent: s.locked ? "Locked" : "Click to redraw" })
       ]);
       face.setAttribute("aria-label", `${label(s.cat)}: ${s.value}. ${s.locked ? "Locked." : "Press to redraw."}`);
